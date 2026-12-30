@@ -18,8 +18,8 @@ jobs:
           cmake --build build --parallel 3
           ctest --test-dir build --output-on-failure
           codesign --verify --deep --strict build/UPPTP.app
-          lipo -verify_arch x86_64 arm64 build/UPPTP.app/Contents/MacOS/UPPTP
-          lipo -verify_arch x86_64 arm64 build/UPPTP.app/Contents/MacOS/pptp_client
+          lipo build/UPPTP.app/Contents/MacOS/UPPTP -verify_arch x86_64 arm64
+          lipo build/UPPTP.app/Contents/MacOS/pptp_client -verify_arch x86_64 arm64
           ditto -c -k --keepParent build/UPPTP.app UPPTP-macOS-Universal.zip
           shasum -a 256 UPPTP-macOS-Universal.zip > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
