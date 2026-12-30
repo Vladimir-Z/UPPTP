@@ -1,0 +1,13 @@
+.aider*
+.DS_Store
+build*/
+*.pcap*
+*.log
+*.conf
+*.pem
+*.key
+.env*
+ppp (2).txt
+run_test.sh
+urfu-vpn.py
+*.zip
